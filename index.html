@@ -184,6 +184,45 @@
     .sk-tag{padding:.28rem .8rem;background:var(--ob);border:1px solid rgba(201,168,76,.2);border-radius:999px;font-family:var(--fm);font-size:.64rem;color:rgba(245,245,240,.65);letter-spacing:.02em;transition:border-color .2s,color .2s}
     .sk-tag:hover{border-color:rgba(201,168,76,.5);color:var(--gold)}
 
+    /* ── DESIGN SHOWCASE ── */
+    #showcase{position:relative;z-index:2;overflow:hidden}
+    #showcase::before{content:"";position:absolute;width:32rem;height:32rem;right:-14rem;top:14rem;border-radius:50%;background:radial-gradient(circle,var(--gold-a),transparent 68%);filter:blur(12px);pointer-events:none}
+    .showcase-head{display:grid;grid-template-columns:1fr minmax(240px,420px);gap:2rem;align-items:end;margin-bottom:2rem}
+    .showcase-kicker{font-family:var(--fm);font-size:.64rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem}
+    .showcase-head .sh{margin-bottom:0}
+    .showcase-intro{font-size:.92rem;color:var(--muted);line-height:1.8}
+    .showcase-shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:1rem;padding:1rem;background:linear-gradient(135deg,var(--sur),var(--ob));border:1px solid var(--border);border-radius:18px;box-shadow:0 24px 80px var(--shadow);overflow:hidden}
+    .showcase-shell::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(212,154,74,.06),transparent 55%);pointer-events:none}
+    .showcase-stage{position:relative;min-height:clamp(360px,66vw,690px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,154,74,.2);border-radius:12px;overflow:hidden;background:#050505}
+    .showcase-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.72));pointer-events:none}
+    .showcase-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.035);transition:opacity .65s ease,transform .8s ease}
+    .showcase-image.on{opacity:1;transform:scale(1)}
+    .showcase-caption{position:absolute;left:1.15rem;right:1.15rem;bottom:1rem;z-index:2;display:flex;align-items:end;justify-content:space-between;gap:1rem}
+    .showcase-caption strong{display:block;font-family:var(--fd);font-size:clamp(1rem,2vw,1.35rem);color:#fff}
+    .showcase-caption span{font-family:var(--fm);font-size:.6rem;color:rgba(255,255,255,.64);letter-spacing:.12em;text-transform:uppercase}
+    .showcase-count{font-family:var(--fm);font-size:.68rem;color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+    .showcase-side{display:flex;flex-direction:column;gap:.75rem}
+    .showcase-thumb{position:relative;display:grid;grid-template-columns:56px 1fr;gap:.7rem;align-items:center;width:100%;padding:.55rem;text-align:left;background:rgba(255,255,255,.018);border:1px solid transparent;border-radius:9px;color:var(--muted);cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+    .showcase-thumb img{width:56px;height:52px;object-fit:cover;border-radius:5px;filter:saturate(.55);transition:filter .3s}
+    .showcase-thumb span{font-family:var(--fm);font-size:.56rem;line-height:1.55;letter-spacing:.05em;text-transform:uppercase}
+    .showcase-thumb.on{background:var(--gold-a);border-color:var(--border);color:var(--gold)}
+    .showcase-thumb.on img{filter:saturate(1)}
+    .showcase-controls{display:flex;align-items:center;gap:.55rem;margin-top:auto}
+    .showcase-arrow{width:42px;height:42px;display:grid;place-items:center;background:var(--sur2);border:1px solid var(--border);border-radius:50%;color:var(--gold);cursor:pointer;transition:background .3s,color .3s,transform .3s}
+    .showcase-arrow:hover{background:var(--gold);color:var(--ob);transform:translateY(-2px)}
+    .showcase-arrow svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .showcase-progress{height:1px;flex:1;background:var(--border);overflow:hidden}
+    .showcase-progress span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+    .showcase-progress span.run{animation:showcaseProgress 5.5s linear forwards}
+    @keyframes showcaseProgress{to{transform:scaleX(1)}}
+    .motion-label{margin:2.3rem 0 1rem;font-family:var(--fm);font-size:.64rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+    .motion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .motion-card{position:relative;padding:.55rem;background:var(--sur);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .motion-card video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:7px;background:#050505}
+    .motion-card p{padding:.75rem .25rem .25rem;font-family:var(--fm);font-size:.58rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    @media(max-width:820px){.showcase-head{grid-template-columns:1fr}.showcase-shell{grid-template-columns:1fr}.showcase-side{display:grid;grid-template-columns:repeat(3,1fr)}.showcase-thumb{display:block;padding:.35rem}.showcase-thumb img{width:100%;height:64px}.showcase-thumb span{display:none}.showcase-controls{grid-column:1/-1}.motion-grid{gap:.65rem}}
+    @media(max-width:560px){.showcase-stage{min-height:460px}.motion-grid{grid-template-columns:1fr}.motion-card video{aspect-ratio:16/10}}
+
     /* ── ECOSYSTEM ── */
     #ecosystem{position:relative;z-index:2}
     .section-header{text-align:center;margin-bottom:3rem}
@@ -451,6 +490,37 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SHOWCASE -->
+<section id="showcase" class="pad">
+  <div class="gold-b"></div>
+  <div class="wrap" style="padding-top:3.5rem">
+    <div class="showcase-head aos">
+      <div>
+        <p class="showcase-kicker">Selected Visual Direction</p>
+        <h2 class="sh disp">Designs with <span>Presence.</span></h2>
+      </div>
+      <p class="showcase-intro">A rotating collection of campaigns, visual identities and product-led artwork. Built for brands that need to hold attention before they ask for action.</p>
+    </div>
+    <div class="showcase-shell aos" style="transition-delay:.1s" aria-label="Selected design carousel">
+      <div class="showcase-stage" id="showcase-stage">
+        <img class="showcase-image on" src="assets/showcase/design-01.jpg" alt="RoadMan creative design showcase" loading="lazy" decoding="async"/>
+        <img class="showcase-image" src="assets/showcase/design-02.jpg" alt="" loading="lazy" decoding="async"/>
+        <div class="showcase-caption">
+          <div><span id="showcase-type">Campaign Design</span><strong id="showcase-title">Dr. Jay's Luxury</strong></div>
+          <div class="showcase-count"><span id="showcase-current">01</span> / 09</div>
+        </div>
+      </div>
+      <div class="showcase-side" id="showcase-thumbs"></div>
+    </div>
+    <p class="motion-label aos">Motion Studies</p>
+    <div class="motion-grid">
+      <article class="motion-card aos" style="transition-delay:.05s"><video controls playsinline preload="metadata" poster="assets/showcase/design-07.jpg"><source src="assets/showcase/motion-01.mp4" type="video/mp4"/></video><p>Motion Study 01 · Brand Atmosphere</p></article>
+      <article class="motion-card aos" style="transition-delay:.1s"><video controls playsinline preload="metadata" poster="assets/showcase/design-08.jpg"><source src="assets/showcase/motion-02.mp4" type="video/mp4"/></video><p>Motion Study 02 · Visual Campaign</p></article>
+      <article class="motion-card aos" style="transition-delay:.15s"><video controls playsinline preload="metadata" poster="assets/showcase/design-09.jpg"><source src="assets/showcase/motion-03.mp4" type="video/mp4"/></video><p>Motion Study 03 · Product Story</p></article>
     </div>
   </div>
 </section>
@@ -802,6 +872,68 @@ setInterval(()=>{roles[ri].classList.remove("on");ri=(ri+1)%roles.length;roles[r
 // ── AOS ───────────────────────────────────────────────────
 const aob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.08});
 document.querySelectorAll(".aos,.aos-l,.aos-r").forEach(el=>aob.observe(el));
+
+// Design showcase
+const showcaseItems=[
+  {src:"assets/showcase/design-01.jpg",type:"Campaign Design",title:"Dr. Jay's Luxury"},
+  {src:"assets/showcase/design-02.jpg",type:"Identity System",title:"The RoadMan Mark"},
+  {src:"assets/showcase/design-03.jpg",type:"Brand Campaign",title:"Premium Tech. Lagos Drip."},
+  {src:"assets/showcase/design-04.jpg",type:"Product Design",title:"The RoadMen Protocol"},
+  {src:"assets/showcase/design-05.jpg",type:"Personal Brand",title:"Designed for Impact"},
+  {src:"assets/showcase/design-06.jpg",type:"Editorial Artwork",title:"Astro: Limited Edition"},
+  {src:"assets/showcase/design-07.jpg",type:"Retail Campaign",title:"One Stop. Best Buy."},
+  {src:"assets/showcase/design-08.jpg",type:"Personal Brand",title:"The Personal Brand Hub"},
+  {src:"assets/showcase/design-09.jpg",type:"Founder Campaign",title:"Connect with John Efe"}
+];
+const showcaseStage=document.getElementById("showcase-stage");
+const showcaseImages=[...showcaseStage.querySelectorAll(".showcase-image")];
+const showcaseThumbs=document.getElementById("showcase-thumbs");
+const showcaseTitle=document.getElementById("showcase-title");
+const showcaseType=document.getElementById("showcase-type");
+const showcaseCurrent=document.getElementById("showcase-current");
+let showcaseIndex=0,showcaseTimer,touchStartX=0;
+const padNumber=n=>String(n).padStart(2,"0");
+showcaseItems.forEach((item,index)=>{
+  const button=document.createElement("button");
+  button.className="showcase-thumb"+(index===0?" on":"");
+  button.type="button";
+  button.setAttribute("aria-label","Show "+item.title);
+  button.innerHTML=`<img src="${item.src}" alt="" loading="lazy" decoding="async"/><span>${padNumber(index+1)} · ${item.title}</span>`;
+  button.addEventListener("click",()=>{showcaseGo(index);showcaseReset()});
+  showcaseThumbs.appendChild(button);
+});
+showcaseThumbs.insertAdjacentHTML("beforeend",`<div class="showcase-controls"><button class="showcase-arrow" id="showcase-prev" type="button" aria-label="Previous design"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="showcase-progress"><span id="showcase-progress"></span></div><button class="showcase-arrow" id="showcase-next" type="button" aria-label="Next design"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>`);
+const showcaseProgress=document.getElementById("showcase-progress");
+const showcaseButtons=[...showcaseThumbs.querySelectorAll(".showcase-thumb")];
+function showcaseGo(index){
+  showcaseIndex=(index+showcaseItems.length)%showcaseItems.length;
+  const item=showcaseItems[showcaseIndex],nextImage=showcaseImages[1],activeImage=showcaseImages[0];
+  if(activeImage.src.endsWith(item.src)){return}
+  nextImage.src=item.src;
+  nextImage.alt=item.title;
+  requestAnimationFrame(()=>{
+    activeImage.classList.remove("on");nextImage.classList.add("on");
+    showcaseImages[0]=nextImage;showcaseImages[1]=activeImage;
+  });
+  showcaseTitle.textContent=item.title;
+  showcaseType.textContent=item.type;
+  showcaseCurrent.textContent=padNumber(showcaseIndex+1);
+  showcaseButtons.forEach((button,i)=>button.classList.toggle("on",i===showcaseIndex));
+}
+function showcaseReset(){
+  clearInterval(showcaseTimer);
+  showcaseProgress.classList.remove("run");
+  void showcaseProgress.offsetWidth;
+  showcaseProgress.classList.add("run");
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)showcaseTimer=setInterval(()=>{showcaseGo(showcaseIndex+1);showcaseReset()},5500);
+}
+document.getElementById("showcase-prev").addEventListener("click",()=>{showcaseGo(showcaseIndex-1);showcaseReset()});
+document.getElementById("showcase-next").addEventListener("click",()=>{showcaseGo(showcaseIndex+1);showcaseReset()});
+showcaseStage.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+showcaseStage.addEventListener("touchend",e=>{const delta=e.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>45){showcaseGo(showcaseIndex+(delta<0?1:-1));showcaseReset()}},{passive:true});
+showcaseStage.addEventListener("mouseenter",()=>clearInterval(showcaseTimer));
+showcaseStage.addEventListener("mouseleave",showcaseReset);
+showcaseReset();
 
 // ── PROJECT DATA ──────────────────────────────────────────
 const projects={
